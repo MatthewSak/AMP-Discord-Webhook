@@ -31,3 +31,7 @@ node DiscordWebhook.js
 ```
 
 The script signs in to the configured AMP panel, reads the selected instance, and sends the update to Discord. Dependencies are listed in [`package.json`](package.json).
+
+## Engineering report and project files
+
+[Engineering report (PDF)](docs/engineering-report.pdf) · [Report source (Markdown)](docs/engineering-report.md)
