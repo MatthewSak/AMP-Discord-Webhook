@@ -1,26 +1,33 @@
 # AMP Discord Webhook
-Checks the status of your AMP server and posts updates to a Discord webhook
 
-![image](https://user-images.githubusercontent.com/88901901/147172828-0f51c665-7e5c-47b2-9dd9-bb664943f8b6.png)
+[Engineering portfolio](https://github.com/MatthewSak/engineering-portfolio)
 
-Support for application states: Running, Stopped, Stopping, Starting, Updating, Sleeping
+A Node.js utility that checks an AMP application instance and posts the reported state to a Discord webhook. It distinguishes **Running**, **Stopped**, **Stopping**, **Starting**, **Updating**, and **Sleeping**.
 
-# Setup
-Clone the repo and edit the variables in DiscordWebhook.js
+![Example of an AMP application status update in Discord](https://user-images.githubusercontent.com/88901901/147172828-0f51c665-7e5c-47b2-9dd9-bb664943f8b6.png)
 
+## Setup
+
+Clone this repository and edit the settings at the top of [`DiscordWebhook.js`](DiscordWebhook.js).
+
+```javascript
+var instanceid = "INSTANCE_ID"
+var server = "ARK"
+var corsproxy = "https://cors.proxy.com/?"
+var panelurl = "https://my.panel.url/"
+var apiusername = "USERNAME"
+var apipassword = "PASSWORD"
+var webhook = "https://discord.com/api/webhooks/12345/12345"
 ```
-// Settings
-var instanceid = "83e9181" // Right click instance and open in new tab, copy the ID in the URL
-var server = "ARK" // Server Name
-var corsproxy = "https://cors.proxy.com/?" // Proxy you're using for CORS (if applicable)
-var panelurl = "https://my.panel.url/" // Panel URL
-var apiusername = "USERNAME" // Username for API user
-var apipassword = "PASSWORD" // Password for API user
-var webhook = "https://discord.com/api/webhooks/12345/12345" // Discord Webhook URL
+
+In the AMP panel, open the instance in a new tab and copy the ID from the URL. Set the display name in `server` and provide your own panel URL, API account credentials, and Discord webhook URL. If your setup requires a CORS proxy, use one you control. Keep real credentials and the webhook URL in your local copy.
+
+## Run
+
+```sh
+cd AMP-Discord-Webhook
+npm install
+node DiscordWebhook.js
 ```
 
-# Usage
-```
-$ cd AMP-Discord-Webhook
-$ node DiscordWebhook.js
-```
+The script signs in to the configured AMP panel, reads the selected instance, and sends the update to Discord. Dependencies are listed in [`package.json`](package.json).
