@@ -1,0 +1,5 @@
+flowchart LR
+    Runner["Node.js status check"] -->|"Read instance state"| Panel["AMP panel"]
+    Panel --> State["Reported application state"]
+    State --> Message["Format a Discord update"]
+    Message --> Webhook["Configured Discord webhook"]

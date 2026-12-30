@@ -34,13 +34,9 @@ The script signs in to the configured AMP panel, reads the selected instance, an
 
 ## Data flow
 
-```mermaid
-flowchart LR
-    Runner["Node.js status check"] -->|"Read instance state"| Panel["AMP panel"]
-    Panel --> State["Reported application state"]
-    State --> Message["Format a Discord update"]
-    Message --> Webhook["Configured Discord webhook"]
-```
+<img src="docs/diagrams/status-to-discord.png" width="269" alt="The Node.js check reads AMP instance state and sends a formatted update to the configured Discord webhook.">
+
+[Editable diagram source](docs/diagrams/status-to-discord.mmd)
 
 The status check reads the application state from AMP and formats it for the Discord destination.
 
